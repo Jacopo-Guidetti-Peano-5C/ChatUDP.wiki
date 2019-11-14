@@ -1,20 +1,36 @@
 # Teoria
 
-Prima di tutto occorre dare un paio di definizioni:
 
-Client: un  client è generalmente un computer(o host) che richiede un servizio o risorse ad un server.
 
+## Client
+un  client è generalmente un computer(o host) che richiede un servizio o risorse ad un server.
 Nella struttura del client per stabilire una chat udp è necessario l'utilizzo del datagram packet e datagram socket.
-Il Datagram packet è un pacchetto da inviare e/o da ricevere ed è composto da vari campi: buffer:un'area di memoria dedicata nella RAM per contenere i dati ricevuti e/o da mandare;length:lunghezza del buffer;address:l'indirizzo IP del server;porta:alla quale si devono inoltrare i pacchetti.
-IL Datagram socket serve per creare il socket, Il client deve istanziare il socket.
-Poi utilizzo la classe "Scanner" per permettere all'utente di modificare il messaggio tramite la tastiera.
-Quindi posso inviare il mio messaggio tramite l'istruzione "socket.send()" con all'interno delle parentesi tonde il mio datagram packet.
 
-Inoltre il client dev'essere in grado di ricevere una risposta dal server
+1) Il Datagram packet è un pacchetto da inviare e/o da ricevere ed è composto da vari campi: buffer:un'area di memoria dedicata nella RAM per contenere i dati ricevuti e/o da mandare;length:lunghezza del buffer;address:l'indirizzo IP del server;porta:alla quale si devono inoltrare i pacchetti.
 
-Server: un server è una componente di un sistema informatico che si occupa di fornire dei servizi.
+codice: `DatagramPacket nomePacchetto = new DatagramPacket(buffer, buffer.length, address, UDP_port);`
 
-Socket: è la combinazione di porte e indirizzi IP, mi permette di stabilire una connessione tra client e server.
+2) Il Datagram socket serve per creare il socket, Il client deve istanziare il socket.
+
+codice: `Socket nomeSocket = new Socket();`
+
+
+3) Poi utilizzo la classe "Scanner" per permettere all'utente di modificare il messaggio tramite la tastiera.
+
+codice: `Scanner nomeScanner = new Scanner(System.in);`
+
+4) Quindi posso inviare il mio messaggio tramite l'istruzione "`socket.send()`" con all'interno delle parentesi tonde il mio datagram packet.
+
+
+
+5) Inoltre il client dev'essere in grado di ricevere una risposta dal server tramite il comando "`nomeSocket.recive;`"
+
+
+
+## Server
+ un server è una componente di un sistema informatico che si occupa di fornire dei servizi.
+
+Come nel client, anche il server ha bisogno di un suo Datagram Packet ma in questo caso si occuperà di rispedire lo stesso messaggio 
 
 Multithreading: mi permette di gestire al meglio una comunicazione tra un client e un server tramite l'utilizzo di threads.
 
