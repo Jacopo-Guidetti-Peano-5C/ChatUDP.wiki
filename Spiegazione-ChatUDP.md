@@ -1,6 +1,8 @@
 # Teoria
 
+## Socket
 
+Alla base della creazione di una chat UDP tra client e server c'è l'utilizzo dei SOCKET. I socket sono un canale di comunicazione che permette di inviare e ricevere dati tra due o più host. Questo è possibile attraverso una combinazione di IP e PORTA.
 
 ## Client
 un  client è generalmente un computer(o host) che richiede un servizio o risorse ad un server.
@@ -28,10 +30,19 @@ codice: `Scanner nomeScanner = new Scanner(System.in);`
 
 
 ## Server
- un server è una componente di un sistema informatico che si occupa di fornire dei servizi.
+ un server è una componente di un sistema informatico che si occupa di fornire dei servizi, e ha come caratteristica quella di restare sempre in ascolto
+Come nel client, anche il server ha bisogno di un suo Datagram Packet ma in questo caso si occuperà di rispedire lo stesso messaggio. Necessito ugualmente del DatagramPacket con il buffer 
 
-Come nel client, anche il server ha bisogno di un suo Datagram Packet ma in questo caso si occuperà di rispedire lo stesso messaggio 
+## Multithreading 
 
-Multithreading: mi permette di gestire al meglio una comunicazione tra un client e un server tramite l'utilizzo di threads.
+mi permette di gestire al meglio una comunicazione tra un client e un server tramite l'utilizzo di threads. nel codice per usufruire dei threads è necessare "Estendere" la classe,nel quale mi occorrono, alla classe Thread
 
-# Spiegazione Codice
+`public class nomeClasse extends Thread`
+
+grazie a questo codice posso usufruire degli elementi della classe thread e quindi;
+
+Creare un thread: `Thread thread1 = new Thread();
+
+Eseguire un thread:`thread1.start();`
+
+Interrompere un thread: `thread1.stop();`
