@@ -46,3 +46,28 @@ Creare un thread: `Thread thread1 = new Thread();
 Eseguire un thread:`thread1.start();`
 
 Interrompere un thread: `thread1.stop();`
+
+
+# Modifiche effettuate
+
+1. Prima dell'invio del messaggio viene richiesto all'utente un username, questo è possibile farlo modificando il client.
+Mi occorre una una stringa dove salvare la somma di altre due stringhe, una per il messaggio l'altra per il nome utente.
+Poi tramite la classe scanner potrò far inserire all'utente il contenuto delle stringhe
+  quindi:
+-Creo le stringhe:
+
+  `String messaggio;`
+  `String nomeUtente;` 
+  `String messaggioFinale; `
+
+-Utilizzo la classe scanner per modificarle:
+`Scanner tastiera = new Scanner(System.in)`
+-`nomeUtente = tastiera.nextLine();`
+-`messaggio = tastiera.nextLine();`
+
+-Infine sommo le due stringhe,inserisco nel buffer il messaggio che sarà pronto per essere inviato al serve:
+`messaggioFinale="username: "+nomeUtente+" messaggio: "+messaggio;`
+`buffer =messaggioFinale.getBytes();`
+
+2.La seconda modifica consisteva nel far visualizzare gli ultimi 10 messaggi inviati ad un nuovo utente che si collegava.
+Quindi è necessario creare una classe che contenga una lista dove poter salvare gli ultimi 10 messaggi con all'interno i metodi necessari a modificare la lista ogni volta che viene inviato un messaggio da un utente nuovo,aiutandomi anche con i threads.
